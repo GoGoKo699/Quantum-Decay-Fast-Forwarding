@@ -1,0 +1,16 @@
+{
+  "README.md": [
+    "Run the bounded-depth decay circuit"
+  ],
+  "science/filters_and_resources.md": [
+    "Oracle convention and Hermitian dilation",
+    "Reversible arithmetic, rather than a state-preparation oracle"
+  ],
+  "science/dyadic_compiler.md": [
+    "Dyadic bins and the outer stack",
+    "Deterministic amplification, with failures retained"
+  ],
+  "science/simulation_theorem.md": [
+    "Proof and explicit accuracy allocation"
+  ]
+}
