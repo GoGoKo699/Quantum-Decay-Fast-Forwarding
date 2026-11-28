@@ -19,6 +19,14 @@ oracle calls. A scalar one-event family requires $`\Omega(\sqrt\tau)`$
 queries at fixed accuracy, so the horizon exponent is optimal for fixed
 positive decay depth, up to logarithmic factors.
 
+## Run the bounded-depth decay circuit
+
+1. **Supply the input and jump circuit.** Prepare the system input and fresh work registers. Supply the [normalized stacked-jump circuit](science/filters_and_resources.md#oracle-convention-and-hermitian-dilation) with controlled and inverse access. Use the known normalization, depth bound, and error target to set the [dyadic clock and per-slot accuracy](science/simulation_theorem.md#proof-and-explicit-accuracy-allocation).
+2. **Compile one coherent waiting step.** Form the Hermitian dilation from controlled forward and inverse calls. Use Hadamards to prepare uniform coefficient indices, compute signed evolution times with [reversible arithmetic](science/filters_and_resources.md#reversible-arithmetic-rather-than-a-state-preparation-oracle), apply the fixed evolutions controlled by the time bits, and uncompute the coefficient work. In the [dyadic stack](science/dyadic_compiler.md#dyadic-bins-and-the-outer-stack), use equal amplitudes for the no-event branch and event bins, with uniform grid points within each bin. Use the even filter for the full remaining horizon on the no-event branch. On an event branch, apply the even filter for the offset within its bin, then the jump circuit in the first bin or the odd filter for the bin's start time in later bins. Mark times outside the remaining horizon and [amplify the full stack](science/dyadic_compiler.md#deterministic-amplification-with-failures-retained) using known work-register projections.
+3. **Continue coherently and return the system.** On an event branch, keep the event time and jump label, subtract the time from the remaining horizon, and activate the next slot. Stop a no-event or numerical-failure branch coherently. Run at most the supplied depth bound in slots, then trace out the record and work registers. The application can read out the returned system. The error guarantee includes every internal branch.
+
+The [resource theorem](science/simulation_theorem.md#theorem) charges forward and inverse jump calls, their control and precision costs, finite circuit compilation, other gates, and live workspace. Preparing the input, constructing the jump encoding, and application readout cost extra.
+
 ## Results and reading routes
 
 | Result | Meaning | Scientific account |
