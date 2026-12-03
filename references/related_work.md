@@ -67,6 +67,20 @@ The [first-event compiler in Quantum Current without Equilibration](https://gith
 - Classical polynomial completion and phase synthesis are also charged. At a fixed margin below one, [Berntson and Sünderhauf, Algorithm 1 and Theorem 3](https://doi.org/10.1007/s00220-025-05302-9), give FFT-based complementary-polynomial construction. [Ni, Sarkar, Ying and Lin, Algorithm 1 and Theorem 5.6](https://arxiv.org/html/2505.12615v1), give near-linear inverse nonlinear FFT synthesis under the stated outer-completion condition. These are inherited classical compilation tools.
 - The scalar-rate converse uses the standard query-by-query hybrid argument. Its application here fixes an unknown block-encoded rate and a full-channel output gap; a classically supplied exact rate would be a different input model.
 
+## Returning the field coherently
+
+Borras and Marvian [sample trajectory times during classical compilation](https://arxiv.org/html/2509.10425v2#S3)
+for a reduced-system simulation. Their rate operator is scalar in the model
+of Sections 2.2–3. This project's joint output retains coherent time and
+label information for a bounded graded decay with a general rate operator.
+Verstraete and Cirac's [continuous matrix product states](https://arxiv.org/abs/1002.1824v2)
+provide an established continuum description of ordered field amplitudes.
+The algorithmic addition here is a digital output from coherent jump-oracle
+access, with an error bound for the joint state and a square-root horizon
+query bound. The [fixed-label lower bound](../science/coherent_field.md#the-field-alone-can-force-the-square-root-horizon-cost)
+compares indistinguishable reduced dynamics whose field records can interfere
+differently.
+
 ## Scope of the comparison
 
 The comparisons use the linked source versions and selected model, theorem and proof sections inspected on 15 November 2026. They establish the stated model distinctions, not exhaustive priority or independent expert certification. No classical lower bound, hardware crossover or generic optimal joint law in time, event budget and precision follows from this comparison.

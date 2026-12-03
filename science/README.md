@@ -18,7 +18,9 @@ first. The proof then follows these topic pages:
    and bounded-depth continuation.
 5. [Lower bound](lower_bound.md): explicit close oracle completions and the
    unavoidable square-root horizon exponent.
-6. [Examples](examples.md): unequal-rate coherence, noncommuting decay and the
+6. [Coherent emitted field](coherent_field.md) develops the joint-output
+   clock, diamond-error bound and field-only lower bound.
+7. [Examples](examples.md): unequal-rate coherence, noncommuting decay and the
    limitation of triangularity alone.
 
 The [interpretation](interpretation.md) connects the algorithmic statement to

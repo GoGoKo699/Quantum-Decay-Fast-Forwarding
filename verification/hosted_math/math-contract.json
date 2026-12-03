@@ -68,6 +68,36 @@
       "index": 59,
       "source_sha256": "c2deef55ec1796e01bc47ef4b44d9557a79ade7442b702888f8031b52bf374ba",
       "expected_text": "0<a≤1"
+    },
+    {
+      "path": "science/coherent_field.md",
+      "index": 8,
+      "source_sha256": "ccb1ebe86ee4c4409edf3f4eb59d9c22f15dea2772a92e6a4bf15d494f06e655",
+      "required_text": [
+        "V",
+        "J",
+        "E"
+      ]
+    },
+    {
+      "path": "science/coherent_field.md",
+      "index": 23,
+      "source_sha256": "4e05f94bf70adf110121c4b9bd2006e35f3b5533347d84d4e40c83c7bac05c28",
+      "required_text": [
+        "V",
+        "Δ",
+        "≤"
+      ]
+    },
+    {
+      "path": "science/coherent_field.md",
+      "index": 64,
+      "source_sha256": "f3449f03026b7a1c38ffaf393d44297e0d492d9cc3157edcaf58489c8c1c7822",
+      "required_text": [
+        "L",
+        "λ",
+        "±"
+      ]
     }
   ]
 }

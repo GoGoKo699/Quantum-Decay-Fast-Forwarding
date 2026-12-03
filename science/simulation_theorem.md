@@ -153,6 +153,10 @@ Logarithms, dependence on $`k`$, precision, gate counts and workspace are not
 claimed optimal. When $`k`$ grows with the horizon, this construction need
 not improve on a general linear-time simulator.
 
+The [joint-output theorem](coherent_field.md) uses the same first-event
+compiler to retain the emitted field coherently. Its time-grid proof uses
+isometry continuity on a fixed field space and a separate rounding rule.
+
 The result is a constructive circuit theorem in the stated coherent-access
 model. The supplied [finite checks](../verification/README.md) reproduce
 instrument identities, coherence kernels and small complete channels.

@@ -4,7 +4,8 @@ A decay process may have only a few irreversible events but arbitrarily long
 waiting times. Counting its possible jumps does not by itself give a fast
 quantum simulation: the waiting time carries information about the input state
 and changes the coherence of the output. The construction here compresses that
-information while preserving the complete system channel.
+information while preserving the complete system channel. The [coherent
+field theorem](coherent_field.md) supplies a joint-output option.
 
 ## 1. Purely dissipative dynamics
 
@@ -77,11 +78,12 @@ additional inputs to the complete gate comparison. Calling an encoding an
 oracle does not make its implementation free. No QRAM lookup table is used by
 the waiting-time compiler.
 
-The output is a quantum system state. The simulator retains its internal jump
-indices, clocks and approximation flags, then discards them. It makes no
-claim to reproduce the physical emitted field or to support an arbitrary
-controller that resolves continuous jump times. Preparation of the caller's
-input state and subsequent measurement or estimation are separate costs.
+The reduced-system algorithm discards its internal jump indices, clocks and
+approximation flags at the end. The [joint-output algorithm](coherent_field.md)
+returns the system and coherent digital records in the label basis fixed by
+the jump encoding. A known isometry identifies those records with vacuum and
+temporal wavepackets. Preparation of the input and any application readout
+or physical field interface are separate costs.
 
 For unnormalized physical jumps $`F_a`$ with a supplied encoding normalization
 $`\beta>0`$, set $`J_a=F_a/\beta`$ and $`\tau=\beta^2T`$. The theorem is
@@ -103,7 +105,9 @@ with
 
 This includes arbitrary reference-entangled inputs. Approximations are
 uniform over the input state. Numerical failure branches are retained rather
-than postselected away; their contribution is part of this error.
+than postselected away; their contribution is part of this error. The same
+error convention applies to the [joint channel](coherent_field.md#joint-output-and-theorem),
+with a common field space and an orthogonal numerical-failure sector.
 
 ## 4. Proof route
 

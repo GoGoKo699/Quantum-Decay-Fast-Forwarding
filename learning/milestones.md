@@ -1,6 +1,6 @@
 # Thirty milestones from quantum channels to decay fast-forwarding
 
-This common map has **12 background milestones and 18 narrative milestones**. The background moves from an individual quantum alternative to the complete channel, oracle and error contract. The narrative then assembles one coherent waiting period, its finite compiler, bounded-event continuation and the resulting scientific consequence. The allocation reflects the project's connection between open-system dynamics and coherent quantum algorithms.
+This common map has **12 background milestones and 18 narrative milestones**. The background moves from an individual quantum alternative to the complete channel, oracle and error contract. The narrative then assembles one coherent waiting period, its finite compiler, bounded-event continuation and the joint system–field output. The allocation reflects the project's connection between open-system dynamics and coherent quantum algorithms.
 
 The map records understanding targets and their dependencies. It does not claim to cover every technical lemma, and it contains no learner assessment or session rules. The [Watrous bridge](watrous_bridge.md) supplies the route into the project; the [scientific account](../science/README.md) owns the statements and proofs.
 
@@ -55,8 +55,8 @@ These sections supply channel foundations. Lindblad semigroups, projected unitar
 - **Central question:** Why can Kraus operators and a larger isometry describe the same physical channel?
 - **Understanding target:** Recognize complete positivity and trace preservation, the Kraus completeness identity and an isometric channel dilation; explain why different environmental representations need not change the reduced channel.
 - **Dependencies and story role:** Uses M02–M03. Establishes the representation used by the construction.
-- **Conceptual connection:** The compiler builds a coherent stack of event operators and discards the record only after obtaining the desired system channel.
-- **Source pointers:** W2.2.1–W2.2.2; [first-event normalization](../science/first_event.md#exact-coherent-waiting); [bridge](watrous_bridge.md#the-channel-and-its-record).
+- **Conceptual connection:** The compiler builds a coherent stack of event operators. The choice to trace or return its records determines which physical information is accessible.
+- **Source pointers:** W2.2.1–W2.2.2; [joint record](watrous_bridge.md#what-the-joint-record-reveals); [first-event normalization](../science/first_event.md#exact-coherent-waiting); [bridge](watrous_bridge.md#the-channel-and-its-record).
 
 ### M05. Outcomes, instruments and retained branches
 
@@ -215,18 +215,18 @@ These sections supply channel foundations. Lindblad semigroups, projected unitar
 ### M24. Continue by event depth rather than elapsed-time steps
 
 - **Central question:** How does the grade promise turn a compiled waiting instrument into a finite complete simulation?
-- **Understanding target:** Explain no-event termination, retained event histories, reversible remaining-time updates and the fixed event-depth recursion; show why a zero-index grid event cannot create an infinite loop and why grade zero permits an identity base case.
+- **Understanding target:** Explain no-event termination, retained event histories, reversible remaining-time updates and the fixed event-depth recursion; show why a zero-index grid event cannot create an infinite loop and why grade zero permits an identity base case. For the field output, establish why subtracting the right endpoint keeps every recorded wavepacket inside the time horizon.
 - **Dependencies and story role:** Uses M07–M08, M14–M17 and M23. Joins local waiting slots into the global decay trajectory.
 - **Conceptual connection:** Genuine events lower the grading, while the no-event operator and its polar correction preserve it; coherent superpositions of initial grades are retained.
-- **Source pointers:** W2.2.2 and W3.3.3; [full-channel recurrence](../science/time_discretization.md#future-time-and-the-full-channel-recurrence); [theorem assembly](../science/simulation_theorem.md#proof-and-explicit-accuracy-allocation).
+- **Source pointers:** W2.2.2 and W3.3.3; [full-channel recurrence](../science/time_discretization.md#future-time-and-the-full-channel-recurrence); [theorem assembly](../science/simulation_theorem.md#proof-and-explicit-accuracy-allocation); [coherent clock](../science/coherent_field.md#a-finite-clock-with-coherent-continuation).
 
 ### M25. One complete reference-uniform error budget
 
 - **Central question:** Why does the final accuracy budget depend on event depth rather than on the number of time cells or histories?
-- **Understanding target:** Combine wavepacket approximation, polar correction, physical continuation-time rounding, horizon rounding and slot implementation errors; distinguish history-sector channel analysis from an unjustified claim about arbitrary controlled environmental dilations.
+- **Understanding target:** Combine wavepacket approximation, polar correction, physical continuation-time rounding, horizon rounding and slot implementation errors; compare reduced-channel continuity with the direct isometry estimate for a common emitted-field space.
 - **Dependencies and story role:** Uses M06–M07, M15–M17 and M23–M24. Integrates the local approximation bounds into the channel theorem.
-- **Conceptual connection:** Previous records are retained and never recombined, so continuation can be analyzed by conditional history sectors without multiplying the bound by their number.
-- **Source pointers:** W3.3.2–W3.3.3; [future-time analysis](../science/time_discretization.md#future-time-and-the-full-channel-recurrence); [rounding and implementation](../science/time_discretization.md#horizon-rounding-and-implementation-error); [explicit budget](../science/simulation_theorem.md#proof-and-explicit-accuracy-allocation).
+- **Conceptual connection:** The joint proof integrates the squared error across mutually orthogonal time bins. References and earlier field registers can stay coherent.
+- **Source pointers:** W3.3.2–W3.3.3; [future-time analysis](../science/time_discretization.md#future-time-and-the-full-channel-recurrence); [rounding and implementation](../science/time_discretization.md#horizon-rounding-and-implementation-error); [explicit budget](../science/simulation_theorem.md#proof-and-explicit-accuracy-allocation); [joint continuity](../science/coherent_field.md#continuity-of-the-coherent-trajectory).
 
 ### M26. The complete resource statement
 
@@ -247,10 +247,10 @@ These sections supply channel foundations. Lindblad semigroups, projected unitar
 ### M28. Why one unknown decay still costs square-root time
 
 - **Central question:** Why can even a single possible event require more than logarithmic query cost at long horizons?
-- **Understanding target:** Explain the explicit close block-oracle unitary completions, their controlled/inverse distances and the constant amplitude-damping output gap; apply the hybrid argument while retaining common classical metadata and an unknown exact rate.
+- **Understanding target:** Explain the explicit close block-oracle unitary completions, their controlled/inverse distances and the constant amplitude-damping output gap; apply the hybrid argument to the scalar example and to the two-label field experiment.
 - **Dependencies and story role:** Uses M01–M02, M06, M09 and M26. Supplies the converse that identifies the unavoidable horizon exponent.
 - **Conceptual connection:** The hard family has rates that shrink with the requested horizon. It is a worst-case coherent-oracle obstruction, not a claim that a classically supplied known scalar rate is hard to simulate.
-- **Source pointers:** W3.1.1 and W3.3.1–W3.3.3; [explicit oracle completions](../science/lower_bound.md#explicit-close-unitary-completions); [hybrid and error convention](../science/lower_bound.md#hybrid-argument-and-accuracy-convention).
+- **Source pointers:** W3.1.1 and W3.3.1–W3.3.3; [explicit oracle completions](../science/lower_bound.md#explicit-close-unitary-completions); [hybrid and error convention](../science/lower_bound.md#hybrid-argument-and-accuracy-convention); [field-only witness](../science/coherent_field.md#the-field-alone-can-force-the-square-root-horizon-cost).
 
 ### M29. The consequential addition after prior work is credited
 
@@ -263,7 +263,7 @@ These sections supply channel foundations. Lindblad semigroups, projected unitar
 ### M30. The full story and its limits
 
 - **Central question:** How do a bounded number of irreversible events, a coherent clock and an oracle-rate obstruction fit into one scientific account?
-- **Understanding target:** Explain the input-to-output route, the preservation of waiting-time information, the event-depth error/resource accumulation and the matching time exponent at fixed positive depth and fixed nonzero accuracy, up to logarithms; retain zero Hamiltonian, grade-preserving loss, paid controlled/inverse access, reduced-system output and the absence of joint parameter optimality or a demonstrated classical or hardware advantage.
+- **Understanding target:** Explain the input-to-output route, the preservation of waiting-time information, the event-depth error/resource accumulation and the matching time exponent at fixed positive depth and fixed nonzero accuracy, up to logarithms; retain zero Hamiltonian, grade-preserving loss, paid controlled/inverse access, digital joint-output scope and the absence of joint parameter optimality or a demonstrated classical or hardware advantage.
 - **Dependencies and story role:** Integrates M13–M29 with the background synthesis M12. Ends the narrative with the complete contribution rather than a new prerequisite or extra result.
 - **Conceptual connection:** Few physical decay events do not eliminate quantum waiting-time information. The compiler preserves that information at square-root horizon cost, and the scalar oracle family explains why that exponent cannot generally be removed.
-- **Source pointers:** W2.1.3, W2.2.2 and W3.3.1–W3.3.3; [complete theorem](../science/simulation_theorem.md); [matched and unmatched parameters](../science/lower_bound.md#what-is-and-is-not-matched); [interpretation](../science/interpretation.md); [bridge synthesis](watrous_bridge.md#from-one-waiting-period-to-the-complete-theorem).
+- **Source pointers:** W2.1.3, W2.2.2 and W3.3.1–W3.3.3; [reduced theorem](../science/simulation_theorem.md); [joint theorem](../science/coherent_field.md); [matched and unmatched parameters](../science/lower_bound.md#what-is-and-is-not-matched); [interpretation](../science/interpretation.md); [bridge synthesis](watrous_bridge.md#from-one-waiting-period-to-the-complete-theorem).

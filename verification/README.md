@@ -1,4 +1,4 @@
-# Reproduce the finite channel checks
+# Reproduce the finite channel and field checks
 
 From the repository root, run:
 
@@ -24,6 +24,8 @@ python verification/verify.py --output /tmp/decay-check-results.json
 | Noncommuting grade-two cascade | Full generator exponential against the actual left-grid polar recursion | Wrong event ordering, loss of coherence, incorrect continuation horizon or lack of grid convergence |
 | Small-grid recursion reconstruction | Direct corrected-Kraus enumeration against an eigenbasis convolution | An error in the efficient classical diagnostic itself |
 | Event-stack normalization | Explicit finite Kraus sums against the isometry and near-isometry identities | Missing time-bin weights, a singular kernel treatment or incorrect polar normalization |
+| Coherent field grid | Right-endpoint time-box recursion against independent quadrature on the exact time simplex | Loss of coherence between branches, invalid time-box support or incorrect field error |
+| Field-only oracle witness | Rectangular oracle completions, identical reduced generators and orthogonal event labels | A spurious reduced-system distinction or phase information lost in the field |
 | Strict-lowering counterexample | Nilpotent triangular jump against interleaved waiting/jump products | Mistaking jump nilpotence alone for a finite physical event budget |
 
 The cascade fixture is specified by rational matrices in the [examples](../science/examples.md). There is no random seed or external dataset. Its two individual rate matrices do not commute, its total rate commutes with the known grading, and every three-jump word vanishes. These are material properties of the claimed scope.
@@ -57,6 +59,22 @@ K_a=J_a\left[\frac{I-e^{-\delta A}}{A}\right]^{1/2}.
 The quotient has value $`\delta`$ on the kernel. Powers of this microchannel allow at most one event per grid cell and round the continuation to the cell's right endpoint. This is a related discretization, rather than the polar-grid algorithm used in the proof. The result section `actual_polar_grid_cascade` is the diagnostic for that algorithm. Both are compared with the same independently exponentiated exact generator.
 
 The event-stack checks likewise distinguish the exact microchannel correction from the algorithm's raw left-grid stack and polar correction. They verify $`I\le M_n^\dagger M_n\le(1+\delta)I`$, the polar isometry identity and the norm bounds of the dyadic envelope. The dyadic branch normalization includes both the time bins and the no-event branch.
+
+## Coherent field diagnostic
+
+The field diagnostic enumerates the full two-event polar isometry using
+right-endpoint time updates. It checks that every output wavepacket fits in
+the requested interval and that its discrete Gram operator is the identity.
+Gauss–Legendre quadrature on the continuous time simplex independently
+checks the horizon continuity estimate. The field overlap between the
+continuous and digital isometries is integrated over their common temporal
+support. The resulting operator error includes coherence between different
+histories and accounts for every input direction.
+
+The separate two-label fixture compares the reduced generators and the
+emission-sector states, and checks explicit query-oracle completions across
+four horizons. The reduced generators agree while the field states have a
+constant trace-norm difference.
 
 ## Limits of verification
 
