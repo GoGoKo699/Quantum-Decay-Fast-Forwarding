@@ -370,6 +370,159 @@ def strict_lowering_counterexample():
             "five_jump_density_at_unit_waits": five_density}
 
 
+
+def digital_field_histories(jumps, survival, delta, cells, depth):
+    """Map each valid digital record to its finite output amplitude."""
+    from functools import lru_cache
+
+    dimension = jumps[0].shape[0]
+
+    @lru_cache(None)
+    def recurse(count, remaining_depth):
+        if count == 0 or remaining_depth == 0:
+            return {(): np.eye(dimension)}
+        no_event = survival(count * delta)
+        event_amplitudes = {}
+        for index in range(count):
+            wait = survival(index * delta)
+            for label, jump in enumerate(jumps):
+                event_amplitudes[label, index] = np.sqrt(delta) * jump @ wait
+        gram = no_event.conj().T @ no_event
+        gram += sum(matrix.conj().T @ matrix for matrix in event_amplitudes.values())
+        correction = spectral_function(gram, lambda values: 1 / np.sqrt(values))
+        histories = {(): no_event @ correction}
+        for (label, index), amplitude in event_amplitudes.items():
+            continuation = recurse(count - index - 1, remaining_depth - 1)
+            for tail, matrix in continuation.items():
+                histories[((label, index), *tail)] = matrix @ amplitude @ correction
+        return histories
+
+    return recurse(cells, depth)
+
+
+def field_grid_checks():
+    from itertools import product
+
+    jumps = graded_cascade_fixture()
+    dimension = jumps[0].shape[0]
+    identity = np.eye(dimension, dtype=complex)
+    rate = sum(jump.conj().T @ jump for jump in jumps)
+    eigenvalues, basis = eigh(rate)
+
+    def survival(wait):
+        return (basis * np.exp(-wait * eigenvalues / 2)) @ basis.conj().T
+
+    def exact_amplitude(horizon, labels, waits):
+        amplitude = identity
+        for label, wait in zip(labels, waits):
+            amplitude = jumps[label] @ survival(wait) @ amplitude
+        return survival(horizon - sum(waits)) @ amplitude
+
+    def simplex_cross(left_horizon, right_horizon):
+        # Use an independent quadrature rule on the exact ordered simplex.
+        nodes, weights = np.polynomial.legendre.leggauss(14)
+        rule = list(zip((nodes + 1) / 2, weights / 2))
+        result = survival(left_horizon) @ survival(right_horizon)
+        for label in range(len(jumps)):
+            for node, weight in rule:
+                waits = (left_horizon * node,)
+                left = exact_amplitude(left_horizon, (label,), waits)
+                right = exact_amplitude(right_horizon, (label,), waits)
+                result += left_horizon * weight * left.conj().T @ right
+        for labels in product(range(len(jumps)), repeat=2):
+            for (node, weight), (other_node, other_weight) in product(rule, repeat=2):
+                first = left_horizon * node
+                last_interval = left_horizon - first
+                waits = (first, last_interval * other_node)
+                left = exact_amplitude(left_horizon, labels, waits)
+                right = exact_amplitude(right_horizon, labels, waits)
+                scale = left_horizon * last_interval * weight * other_weight
+                result += scale * left.conj().T @ right
+        return result
+
+    horizon = 1.03125
+    exact_gram_residual = opnorm(simplex_cross(horizon, horizon) - identity)
+    assert exact_gram_residual < TOL
+    continuity = []
+    for gap in [.015625, .0625, .25]:
+        cross = simplex_cross(horizon, horizon + gap)
+        squared_error = opnorm(2 * identity - cross - cross.conj().T)
+        assert squared_error <= gap + TOL
+        continuity.append({"gap": gap, "squared_isometry_distance": squared_error})
+
+    nodes, weights = np.polynomial.legendre.leggauss(6)
+    box_rule = list(zip((nodes + 1) / 2, weights / 2))
+    records = []
+    for delta in [.25, .125, .0625]:
+        cells = int(horizon / delta)
+        histories = digital_field_histories(jumps, survival, delta, cells, 2)
+        gram = sum(matrix.conj().T @ matrix for matrix in histories.values())
+        cross = np.zeros_like(identity)
+        for record, matrix in histories.items():
+            if not record:
+                cross += matrix.conj().T @ survival(horizon)
+                continue
+            labels, bins = zip(*record)
+            assert sum(index + 1 for index in bins) <= cells
+            integral = np.zeros_like(identity)
+            for quadrature_tuple in product(box_rule, repeat=len(record)):
+                offsets, weights = zip(*quadrature_tuple)
+                waits = [(index + offset) * delta for index, offset in zip(bins, offsets)]
+                integral += np.prod(weights) * exact_amplitude(horizon, labels, waits)
+            cross += delta**(len(record) / 2) * matrix.conj().T @ integral
+        isometry_distance = np.sqrt(opnorm(2 * identity - cross - cross.conj().T))
+        assert opnorm(gram - identity) < TOL
+        assert max(map(len, histories)) == 2
+        assert isometry_distance <= 2 * (delta + np.sqrt(delta)) + np.sqrt(delta) + TOL
+        records.append({"grid_step": delta, "supported_digital_records": len(histories),
+                        "grid_gram_residual": opnorm(gram - identity),
+                        "isometry_distance_to_exact_joint_output": float(isometry_distance)})
+    assert records[0]["isometry_distance_to_exact_joint_output"] > (
+        records[1]["isometry_distance_to_exact_joint_output"])
+    assert records[1]["isometry_distance_to_exact_joint_output"] > (
+        records[2]["isometry_distance_to_exact_joint_output"])
+    return {"horizon": horizon, "continuous_gram_residual": exact_gram_residual,
+            "continuity_checks": continuity, "grid_checks": records}
+
+
+def field_oracle_checks():
+    input_excited = np.array([0., 1.])
+    transition = np.array([[0., 1.], [0., 0.]])
+    modes = [np.array([1., phase]) / np.sqrt(2) for phase in [1., -1.]]
+    event_probability = -np.expm1(-1.)
+    fields = [np.diag([np.exp(-1.), 0., 0.]) for _ in modes]
+    for field, mode in zip(fields, modes):
+        field[1:, 1:] = event_probability * np.outer(mode, mode)
+    field_distance = float(np.sum(abs(np.linalg.eigvalsh(fields[0] - fields[1]))))
+    assert abs(field_distance - 2 * event_probability) < TOL
+
+    records = []
+    for horizon in [1., 4., 16., 64.]:
+        amplitude = 1 / np.sqrt(horizon)
+        alternatives = [[amplitude * coefficient * transition for coefficient in mode]
+                        for mode in modes]
+        reduced_generator_difference = opnorm(
+            lindblad_generator(alternatives[0]) - lindblad_generator(alternatives[1]))
+        assert reduced_generator_difference < TOL
+
+        completions = []
+        defect_weight = 1 - np.sqrt(1 - amplitude**2)
+        for jumps in alternatives:
+            stack = np.vstack(jumps)
+            output_mode = stack @ input_excited / amplitude
+            out_defect = np.eye(4) - defect_weight * np.outer(output_mode, output_mode)
+            in_defect = np.eye(2) - defect_weight * np.outer(input_excited, input_excited)
+            completion = np.block([[stack, out_defect], [in_defect, -stack.conj().T]])
+            assert opnorm(completion.conj().T @ completion - np.eye(6)) < TOL
+            completions.append(completion)
+        oracle_distance = opnorm(completions[0] - completions[1])
+        assert oracle_distance <= (np.sqrt(2) + 1) * amplitude + TOL
+        records.append({"time": horizon, "oracle_operator_distance": oracle_distance,
+                        "reduced_generator_operator_distance": reduced_generator_difference,
+                        "field_unhalved_trace_distance": field_distance})
+    return records
+
+
 def compute():
     return {"schema_version": 1,
             "environment": {"python": platform.python_version(),
@@ -379,6 +532,8 @@ def compute():
             "noncommuting_graded_cascade": cascade_checks(),
             "actual_polar_grid_cascade": polar_cascade_checks(),
             "dyadic_first_event_stack": event_stack_checks(),
+            "coherent_field_grid": field_grid_checks(),
+            "coherent_field_oracle": field_oracle_checks(),
             "strict_lowering_counterexample": strict_lowering_counterexample()}
 
 
@@ -417,7 +572,8 @@ def main():
         print(json.dumps(result, indent=2, allow_nan=False))
     else:
         print("PASS: scalar oracle distance; unequal-rate coherence; grade-2 polar-grid "
-              "and microchannel convergence; event-stack normalization; strict-lowering counterexample.")
+              "and microchannel convergence; event-stack normalization; coherent field grid "
+              "and label witness; strict-lowering counterexample.")
         if args.check:
             print("PASS: saved finite results agree within numerical tolerances.")
 

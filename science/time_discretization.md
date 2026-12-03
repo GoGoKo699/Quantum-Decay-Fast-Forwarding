@@ -3,8 +3,8 @@
 This file proves an error bound for the full output channel, including
 arbitrary reference entanglement. A finite time label is embedded as a uniform
 wavepacket over its bin. A point-tagged clock and a continuous clock are not
-claimed to be close in total variation. The theorem does not grant arbitrary
-continuous-time feedback access to the simulator's internal records.
+claimed to be close in total variation. The [joint-output theorem](coherent_field.md)
+uses a separate continuation argument to retain the wavepackets coherently.
 
 ## Model and exact first-event map
 

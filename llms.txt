@@ -1,7 +1,7 @@
 # Quantum Decay Fast Forwarding
 
 This project simulates full purely dissipative system channels with bounded
-decay depth. A global dyadic first-event clock and normalized Gaussian filters
+decay depth and can also return a digital coherent field record. A global dyadic first-event clock and normalized Gaussian filters
 give square-root horizon query dependence. The proof retains emission-time
 information, rather than combining all possible jumps into one Kraus operator.
 
@@ -14,13 +14,14 @@ Scientific routes:
 - science/dyadic_compiler.md: dyadic outer preparation, coherent-parameter filters, common logarithmic normalization and unconditional amplification.
 - science/filters_and_resources.md: Gaussian/Rayleigh Fourier LCUs, explicit midpoint sampling, reversible arithmetic, controlled Hamiltonian simulation and classical compilation.
 - science/time_discretization.md: physical future-time coarsening, retained history sectors, bounded-depth recurrence and complete-channel error.
+- science/coherent_field.md: time-bin field output, joint isometry continuity, right-endpoint continuation, reference-uniform error and a field-only lower bound with identical reduced channels.
 - science/lower_bound.md: close scalar block-oracle completions, controlled/inverse hybrid argument and matching fixed-depth horizon exponent.
 - science/examples.md: unequal-rate sink coherence, noncommuting grade-two fixture and strict-lowering counterexample.
 - science/interpretation.md: what waiting-time information means and why the restricted promise matters.
 - references/related_work.md: source-specific differences and attribution of inherited ingredients.
 - references/references.bib: primary bibliographic metadata.
 - verification/README.md: commands, actual polar-grid diagnostic, independent reconstruction and finite-check limits.
-- verification/verify.py and verification/expected_results.json: deterministic small-channel checks and saved reference values.
+- verification/verify.py and verification/expected_results.json: deterministic small-channel and coherent-field checks and saved reference values.
 
 Learning routes:
 - learning/README.md: the single Watrous2018 anchor and the connected learning route.
@@ -36,8 +37,8 @@ Essential distinctions:
 - The oracle includes controlled and inverse access with a known bound, not the exact unknown norm or a free spectral basis.
 - Physical normalization beta makes tau=beta^2 T. Encoding construction and implementation remain charged.
 - Output error is unhalved diamond norm and includes arbitrary reference entanglement and numerical-failure branches.
-- The algorithm retains internal time/index records and eventually traces them out; it does not reproduce a physical field at arbitrary temporal resolution.
-- The actual ideal finite algorithm uses a polar-normalized LEFT-grid stack. A zero-wait grid event still lowers the grade.
+- The reduced algorithm traces out the records. The joint algorithm returns a coherent finite field encoding in the supplied label basis. The fixed decoding map identifies its valid records with waiting-time wavepacket boxes.
+- Both algorithms sample the polar-normalized stack at each bin's left endpoint. The joint-output version subtracts the right endpoint to reserve the whole time bin before each continuation.
 - The exact-TP right-cell microchannel in verification is a separate related discretization. Do not identify it with the polar-grid algorithm.
 - Square-root horizon optimality is for fixed positive decay depth and fixed accuracy, up to logs; no joint optimality in k, precision, gates or memory is proved.
 - A scalar rate supplied classically is different from an unknown coherent block-oracle parameter.

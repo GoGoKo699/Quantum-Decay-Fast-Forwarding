@@ -429,5 +429,69 @@
     "rate_grade_commutator": 0.25,
     "three_jump_density_at_unit_waits": 6.530943806634619e-05,
     "five_jump_density_at_unit_waits": 4.76898936612199e-10
-  }
+  },
+  "coherent_field_grid": {
+    "horizon": 1.03125,
+    "continuous_gram_residual": 1.776560536465512e-15,
+    "continuity_checks": [
+      {
+        "gap": 0.015625,
+        "squared_isometry_distance": 0.005822068933585078
+      },
+      {
+        "gap": 0.0625,
+        "squared_isometry_distance": 0.023166730480791934
+      },
+      {
+        "gap": 0.25,
+        "squared_isometry_distance": 0.09075831971733352
+      }
+    ],
+    "grid_checks": [
+      {
+        "grid_step": 0.25,
+        "supported_digital_records": 33,
+        "grid_gram_residual": 5.793114333412878e-16,
+        "isometry_distance_to_exact_joint_output": 0.16469064001220637
+      },
+      {
+        "grid_step": 0.125,
+        "supported_digital_records": 129,
+        "grid_gram_residual": 7.05590592763931e-16,
+        "isometry_distance_to_exact_joint_output": 0.13775648373688718
+      },
+      {
+        "grid_step": 0.0625,
+        "supported_digital_records": 513,
+        "grid_gram_residual": 1.7763586040475493e-15,
+        "isometry_distance_to_exact_joint_output": 0.1232755001048368
+      }
+    ]
+  },
+  "coherent_field_oracle": [
+    {
+      "time": 1.0,
+      "oracle_operator_distance": 1.732050807568877,
+      "reduced_generator_operator_distance": 0.0,
+      "field_unhalved_trace_distance": 1.264241117657115
+    },
+    {
+      "time": 4.0,
+      "oracle_operator_distance": 0.7196868710982037,
+      "reduced_generator_operator_distance": 0.0,
+      "field_unhalved_trace_distance": 1.264241117657115
+    },
+    {
+      "time": 16.0,
+      "oracle_operator_distance": 0.35497651597858065,
+      "reduced_generator_operator_distance": 0.0,
+      "field_unhalved_trace_distance": 1.264241117657115
+    },
+    {
+      "time": 64.0,
+      "oracle_operator_distance": 0.1769506052590865,
+      "reduced_generator_operator_distance": 0.0,
+      "field_unhalved_trace_distance": 1.264241117657115
+    }
+  ]
 }

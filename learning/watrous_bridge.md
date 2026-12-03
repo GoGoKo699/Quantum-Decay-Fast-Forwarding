@@ -173,9 +173,28 @@ O\!\left[(k+1)\sqrt{1+\tau}\,
 \frac{(2+\tau)(k+1)}{\varepsilon}\right)\right].
 ```
 
-The normalized horizon is $`\tau=\beta^2T`$ for physical jumps encoded with normalization $`\beta`$ and physical time $`T`$. The bound concerns the full system channel, assumes zero Hamiltonian, and includes arbitrary reference-entangled inputs. It does not promise an externally accessible continuous-time field.
+The normalized horizon is $`\tau=\beta^2T`$ for physical jumps encoded with normalization $`\beta`$ and physical time $`T`$. The bound concerns the full system channel, assumes zero Hamiltonian, and includes arbitrary reference-entangled inputs. The [joint-output algorithm](../science/coherent_field.md) gives the same
+square-root horizon exponent with a digital quantum field record.
 
 The square-root horizon power cannot be improved uniformly in this access model. For $`\tau\ge1`$ and $`J_\sigma=\sigma|0\rangle\langle1|`$, amplitudes zero and $`\tau^{-1/2}`$ have close oracle unitaries but produce decay probabilities zero and $`1-e^{-1}`$ at time $`\tau`$. The [lower bound](../science/lower_bound.md) turns this difference into $`\Omega(\sqrt\tau)`$ coherent queries. This is an unknown-amplitude oracle statement. A known scalar rate provided as an ordinary number is easy to process classically.
+
+## What the joint record reveals
+
+Consider two labels with equal jump magnitudes. Changing the sign of one
+label's amplitude leaves the reduced generator fixed, because each label's
+contribution is a product with its adjoint. In the one-event field sector,
+the two label amplitudes can interfere. Opposite relative signs then produce
+orthogonal label states. Watrous's sections on reductions, isometries and
+discrimination explain why a field measurement can distinguish the cases.
+
+The joint-output proof keeps both the vacuum amplitude and all event
+wavepackets. Its clock reserves the entire selected waiting-time bin before
+starting the next slot. The quantum state can therefore be interpreted on
+the same ordered time domain as the physical trajectory. The [continuity
+argument](../science/coherent_field.md#continuity-of-the-coherent-trajectory)
+compares the amplitude in the extra time interval directly. The
+[field-only lower bound](../science/coherent_field.md#the-field-alone-can-force-the-square-root-horizon-cost)
+then uses the two label states to explain the query cost.
 
 ## What the anchor does and does not supply
 
