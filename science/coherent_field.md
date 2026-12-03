@@ -69,7 +69,7 @@ difference gives
 \begin{aligned}
 (V_{u+\Delta}-V_u)^\dagger(V_{u+\Delta}-V_u)
  &=V_u^\dagger[2(I-E_\Delta)\otimes I]V_u,\\
-\|V_{u+\Delta}-V_u\|&\le\sqrt{\Delta}.
+‖V_{u+\Delta}-V_u‖&\le\sqrt{\Delta}.
 \end{aligned}
 ```
 
